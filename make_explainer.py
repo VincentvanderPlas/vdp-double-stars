@@ -126,7 +126,10 @@ no_hidden_shrunk = ' and '.join(p['no'] for p in sorted(shr, key=lambda p: int(p
 
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{NP} pairs of stars</title>
+<title>Double Stars Gaia: {NP} pairs of stars that are in no catalogue</title>
+<meta name="description" content="{NP} pairs of stars found in the Gaia DR4 data of December 2026 that are in no catalogue, explained for a beginner. With the code and the data.">
+<link rel="canonical" href="https://vincentvanderplas.com/double-stars-gaia/">
+<meta property="article:modified_time" content="2026-12-14">
 <style>
 :root{{--bg:#fff;--fg:#09090b;--muted:#71717a;--line:#e4e4e7;--soft:#f4f4f5;--blue:#257de0;--orange:#f47230;--green:#15803d}}
 *{{box-sizing:border-box}}
@@ -180,9 +183,10 @@ ul{{margin:0;padding-left:18px}}li{{margin-bottom:6px}}
 .words dt{{font-weight:600;color:var(--fg)}}.words div{{display:block}}.words dd{{color:var(--muted);font-weight:400;margin-bottom:4px}}
 </style></head><body><main>
 
-<p class="muted" style="margin:0 0 8px">Found on 14 December 2026 in the new Gaia star data</p>
+<p class="muted" style="margin:0 0 8px">Found on 14 December 2026 in the new Gaia star data by Vincent van der Plas</p>
 <h1>{NP} pairs of stars that are in no catalogue</h1>
 <p class="lead">Each pair is two stars that travel through space together. This page shows what we found, how we know the stars belong together and why nobody could have found them before this month.</p>
+<p style="margin-top:14px">The code and the data are public: <a href="https://github.com/VincentvanderPlas/vdp-double-stars" style="color:inherit;font-weight:600">github.com/VincentvanderPlas/vdp-double-stars</a></p>
 
 <div class="grid3" style="margin-top:28px">
 <div class="card stat"><b>{nl(19385)}</b><span>stars searched, in a strip of sky in the constellation Taurus</span></div>

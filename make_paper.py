@@ -542,11 +542,11 @@ refs = [
     "https://www.aanda.org/articles/aa/full_html/2023/06/aa43940-22/aa43940-22.html",
     "Gaia Collaboration, Arenou, F., Babusiaux, C., et al. (2023). Gaia Data Release 3: Stellar multiplicity, a "
     "teaser for the hidden treasure. Astronomy & Astrophysics, 674, A34. https://doi.org/10.1051/0004-6361/202243782",
-    "Gaia Collaboration (2026). Gaia Data Release 4. https://www.cosmos.esa.int/web/gaia/dr4 [replace with the DR4 release paper]",
+    "Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. (2026). Gaia Data Release 4. Content and Properties. Accepted for publication in Astronomy & Astrophysics. https://arxiv.org/abs/2612.06191",
     "Harshaw, R. (2016). CCD Measurements of 141 Proper Motion Stars: The Autumn 2015 Observing Program at the "
     "Brilliant Sky Observatory, Part 3. Journal of Double Star Observations, 12(4), 394–399. "
     "http://www.jdso.org/volume12/number4/Harshaw_394_399.pdf",
-    "Jing, et al. (2025). Binary stars from LRS LAMOST DR10 & Gaia DR3. VizieR catalogue J/ApJS/277/15. [complete from the article]",
+    "Jing, Y., et al. (2025). Half a Million Binary Stars Identified from the Low-resolution Spectra of LAMOST. The Astrophysical Journal Supplement Series, 277(1), 15. https://doi.org/10.3847/1538-4365/ada895",
     "Kervella, P., Arenou, F., & Thévenin, F. (2022). Stellar and substellar companions from Gaia EDR3. "
     "Astronomy & Astrophysics, 657, A7. https://doi.org/10.1051/0004-6361/202142146",
     "Lindegren, L. (2018). Re-normalising the astrometric chi-square in Gaia DR2. Technical note "
@@ -554,7 +554,7 @@ refs = [
     "Mason, B. D., Wycoff, G. L., Hartkopf, W. I., Douglass, G. G., & Worley, C. E. (2001). The 2001 US Naval "
     "Observatory Double Star CD-ROM. I. The Washington Double Star Catalog. The Astronomical Journal, 122(6), "
     "3466–3471. https://doi.org/10.1086/323920",
-    "Medan, et al. (2023). New Gaia EDR3 binary candidates within 200 pc of the Sun. VizieR catalogue J/AJ/166/218. [complete from the article]",
+    "Medan, I., Lépine, S., et al. (2023). Detecting New Visual Binaries in Gaia DR3 with Gaia and 2MASS Photometry I. New Candidate Binaries Within 200 pc of the Sun. The Astronomical Journal, 166(6), 218. https://doi.org/10.3847/1538-3881/acffb0",
     "Nugent, R. L. (2025). An Analysis of the Double Star Systems WDS 02109+1341 STF 224 and WDS 10013-2246 HDO "
     "124AB in 3 Dimensions. Journal of Double Star Observations, 21(4). "
     "https://doublestarsjournal.org/index.php/jdso/article/view/137/41",
