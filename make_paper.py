@@ -217,7 +217,7 @@ head("1. Introduction")
 body("Gaia data have given very large numbers of common proper motion (CPM) pairs. El-Badry, Rix & Heintz (2021) "
      "list 1.8 million candidate pairs within 1 kpc from Gaia EDR3 and the WDS Supplement (WDSS) holds millions of "
      "positions. A new data release can still add pairs, because the parallax and proper motion of some stars "
-     "change. Gaia DR4 was released on 2 December 2026. It is based on more years of observations than Gaia DR3 "
+     "change. Gaia DR4 was released on 2 December 2026 (Gaia Collaboration 2026). It is based on more years of observations than Gaia DR3 "
      "(Gaia Collaboration 2016, 2023) and for part of the stars the astrometry now comes from a solution that "
      "models an orbit.")
 body("This affects searches for wide pairs. The light centre of a star with an unresolved companion moves around "
