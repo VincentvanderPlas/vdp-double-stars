@@ -1,0 +1,12 @@
+no,wds_style,survey,year,years_before_gaia,sep_then,pa_then,sep_gaia,pa_gaia,shift_seen_arcsec,shift_if_unrelated_arcsec,measurement_error_arcsec,verdict
+1,03265+1656,2MASS,1998.9,18.6,5.93,257.2,5.96,257.3,0.04,0.56,0.11,gap unchanged: the stars moved together
+2,03276+2507,2MASS,2000.7,16.8,3.83,94.2,3.89,93.2,0.09,0.57,0.11,gap unchanged: the stars moved together
+3,03374+2738,2MASS,,,,,2.18,215.3,,,,survey shows the two stars as one dot
+4,03431+2113,2MASS,1998.8,18.7,13.56,69.1,13.57,68.9,0.04,0.33,0.11,survey too coarse to tell
+5,03436+2546,2MASS,2000.7,16.8,59.95,139.6,60.00,139.6,0.05,0.36,0.11,gap unchanged: the stars moved together
+6,03510+1540,2MASS,2000.9,16.6,29.72,195.5,29.72,195.5,0.01,0.05,0.11,survey too coarse to tell
+7,03513+2020,2MASS,2000.0,17.5,4.72,55.7,4.71,56.0,0.03,0.18,0.11,survey too coarse to tell
+8,03557+1223,2MASS,1997.8,19.7,53.02,227.6,53.01,227.6,0.03,0.77,0.11,gap unchanged: the stars moved together
+9,03569+2459,2MASS,1998.8,18.7,16.42,57.7,16.43,57.6,0.04,0.18,0.11,survey too coarse to tell
+10,03599+2509,2MASS,,,,,2.52,184.0,,,,survey shows the two stars as one dot
+11,04037+1401,2MASS,1997.8,19.7,44.00,105.1,43.97,105.1,0.03,0.22,0.11,survey too coarse to tell

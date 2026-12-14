@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self test: simulated stars and planted pairs</title>
+<style>
+  :root { --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#383838;
+          --a:#338ced; --b:#e76624; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--plane); color:var(--ink);
+         font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:28px 20px 60px }
+  h1 { font-size:22px; margin:0 0 4px; font-weight:600 }
+  h2 { font-size:15px; margin:0 0 2px; font-weight:600 }
+  p { margin:0; color:var(--ink2) }
+  .sim { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:0 6px;
+         font-size:12px; color:var(--ink); margin-left:8px; vertical-align:middle }
+  .grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; margin-top:20px }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr } }
+  .card { background:var(--surface); border-radius:8px; padding:16px }
+  .plot { position:relative; margin-top:12px; aspect-ratio:1/1 }
+  .plot canvas, .plot svg { position:absolute; inset:0; width:100%; height:100% }
+  .legend { display:flex; gap:18px; flex-wrap:wrap; margin-top:10px; font-size:13px; color:var(--ink2) }
+  .legend span { display:inline-flex; align-items:center; gap:6px }
+  .dot { width:6px; height:6px; border-radius:50%; background:#9c9c9c }
+  .ring { width:12px; height:12px; border-radius:50%; border:2px solid var(--a) }
+  .sw { width:10px; height:10px; border-radius:50% }
+  #tip { position:fixed; pointer-events:none; background:#000; border:1px solid var(--line);
+         border-radius:6px; padding:6px 9px; font-size:13px; display:none; z-index:5; white-space:nowrap }
+  .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px }
+  .facts div { border-top:1px solid var(--line); padding-top:8px }
+  .facts b { display:block; font-size:20px; font-weight:600 }
+  .facts small { color:var(--ink2); font-size:12px }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px;
+          font-variant-numeric:tabular-nums }
+  th, td { text-align:right; padding:5px 8px; border-bottom:1px solid var(--line) }
+  th { color:var(--ink2); font-weight:500 }
+  th:first-child, td:first-child { text-align:left }
+  tbody tr { cursor:pointer }
+  tbody tr:hover, tbody tr.on { background:#262626 }
+  .ringmark { fill:none; stroke:var(--a); stroke-width:2; cursor:pointer }
+  .ringmark.on { stroke:var(--ink); stroke-width:3 }
+  .hit { fill:transparent; cursor:pointer }
+  text { fill:var(--ink2); font-size:12px }
+  text.lab { fill:var(--ink); font-size:13px }
+</style>
+</head>
+<body>
+<main>
+  <h1>Self test of the double star search <span class="sim">simulated data</span></h1>
+  <p>20.000 made-up stars on a patch of sky of 10 by 10 degrees. 50 of them got a planted companion. None of this is real sky.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>The whole patch</h2>
+      <p>Each blue ring holds one planted pair. At this scale the two stars fall on one dot. Click a ring to zoom in.</p>
+      <div class="plot"><canvas id="sky"></canvas><svg id="rings"></svg></div>
+      <div class="legend">
+        <span><i class="dot"></i>made-up star, a bigger dot is a brighter star</span>
+        <span><i class="ring"></i>planted pair</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="ztitle">Pair 1 up close</h2>
+      <p>The box is 2 arcminutes wide, which is 300 times smaller than the patch. The arrows show where each star moves across the sky.</p>
+      <div class="plot"><svg id="zoom" viewBox="0 0 400 400"></svg></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--a)"></i>star A</span>
+        <span><i class="sw" style="background:var(--b)"></i>star B</span>
+        <span><i class="dot"></i>other made-up star</span>
+      </div>
+      <div class="facts" id="facts"></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <h2>All 50 planted pairs</h2>
+    <p>The program found every one of them and no pair that was not planted.</p>
+    <table>
+      <thead><tr><th>Pair</th><th>Gap between the stars (arcsec)</th><th>Distance (light years)</th>
+        <th>Brightness A (mag)</th><th>Brightness B (mag)</th><th>Found by the program</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<div id="tip"></div>
+<script>
+/*DATA*/
+const RA0=100, RA1=110, DEC0=20, DEC1=30, NS='http://www.w3.org/2000/svg';
+const tip=document.getElementById('tip');
+const nl=v=>String(v).replace('.',',');
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;}
+
+// --- whole patch
+const cv=document.getElementById('sky'), rings=document.getElementById('rings');
+function drawSky(){
+  const r=cv.getBoundingClientRect(), d=devicePixelRatio||1;
+  cv.width=r.width*d; cv.height=r.height*d;
+  const c=cv.getContext('2d'); c.scale(d,d); c.fillStyle='#9c9c9c';
+  for(const [ra,dec,mag] of STARS){
+    const x=(ra-RA0)/(RA1-RA0)*r.width, y=(1-(dec-DEC0)/(DEC1-DEC0))*r.height;
+    const rad=0.35+(15-mag)*0.13; c.globalAlpha=0.35+(15-mag)*0.06;
+    c.beginPath(); c.arc(x,y,rad,0,7); c.fill();
+  }
+  rings.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`); rings.innerHTML='';
+  PAIRS.forEach((p,k)=>{
+    const s=p.stars[0], x=(s.ra-RA0)/(RA1-RA0)*r.width, y=(1-(s.dec-DEC0)/(DEC1-DEC0))*r.height;
+    el('circle',{cx:x,cy:y,r:7,class:'ringmark'+(k===cur?' on':''),'data-k':k},rings);
+    const h=el('circle',{cx:x,cy:y,r:14,class:'hit'},rings);
+    h.onmousemove=e=>{tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';
+      tip.innerHTML=`<b>Pair ${p.n}</b><br>gap ${nl(p.sep)} arcsec<br>${p.dist} light years away`;};
+    h.onmouseleave=()=>tip.style.display='none';
+    h.onclick=()=>select(k);
+  });
+}
+
+// --- zoom
+const zoom=document.getElementById('zoom'), HALF=60; // arcsec from centre to edge
+let cur=0;
+function select(k){
+  cur=k; const p=PAIRS[k], [A,B]=p.stars;
+  const ra0=(A.ra+B.ra)/2, dec0=(A.dec+B.dec)/2, cosd=Math.cos(dec0*Math.PI/180);
+  const px=(ra,dec)=>[200+(ra-ra0)*cosd*3600/HALF*200, 200-(dec-dec0)*3600/HALF*200];
+  zoom.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#efefef"/></marker></defs>';
+  el('rect',{x:0.5,y:0.5,width:399,height:399,fill:'none',stroke:'#383838'},zoom);
+  // scale bar of 20 arcsec
+  const bar=20/HALF*200;
+  el('line',{x1:20,y1:380,x2:20+bar,y2:380,stroke:'#9c9c9c','stroke-width':2},zoom);
+  el('text',{x:20,y:372},zoom).textContent='20 arcsec';
+  for(const [ra,dec,mag] of STARS){            // neighbours that are not part of the pair
+    if(Math.abs(dec-dec0)*3600>HALF||Math.abs(ra-ra0)*cosd*3600>HALF) continue;
+    if(Math.abs(ra-A.ra)<1e-4&&Math.abs(dec-A.dec)<1e-4) continue;
+    if(Math.abs(ra-B.ra)<1e-4&&Math.abs(dec-B.dec)<1e-4) continue;
+    const [x,y]=px(ra,dec); el('circle',{cx:x,cy:y,r:2+(15-mag)*0.5,fill:'#9c9c9c'},zoom);
+  }
+  const [ax,ay]=px(A.ra,A.dec), [bx,by]=px(B.ra,B.dec);
+  el('line',{x1:ax,y1:ay,x2:bx,y2:by,stroke:'#9c9c9c','stroke-dasharray':'3 4'},zoom);
+  [[A,ax,ay,'#338ced','A'],[B,bx,by,'#e76624','B']].forEach(([s,x,y,col,name])=>{
+    const m=Math.hypot(s.pmra,s.pmdec)||1, len=28+Math.min(m,60)*0.6;
+    el('line',{x1:x,y1:y,x2:x+s.pmra/m*len,y2:y-s.pmdec/m*len,stroke:'#efefef','stroke-width':2,'marker-end':'url(#ah)'},zoom);
+    const c=el('circle',{cx:x,cy:y,r:4+(15-s.mag)*0.9,fill:col,stroke:'#191919','stroke-width':2},zoom);
+    c.onmousemove=e=>{tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';
+      tip.innerHTML=`<b>Star ${name}</b><br>brightness ${nl(s.mag)} mag<br>motion ${nl(s.pmra)} and ${nl(s.pmdec)} mas per year<br>parallax ${nl(s.plx)} mas`;};
+    c.onmouseleave=()=>tip.style.display='none';
+    const t=el('text',{x:x-16,y:y-12,class:'lab'},zoom); t.textContent=name;
+  });
+  document.getElementById('ztitle').textContent=`Pair ${p.n} up close`;
+  const speed=s=>nl(Math.hypot(s.pmra,s.pmdec).toFixed(2));
+  document.getElementById('facts').innerHTML=
+    `<div><b>${nl(p.sep)}</b><small>arcsec between the two stars</small></div>`+
+    `<div><b>${p.dist}</b><small>light years away, the same for both</small></div>`+
+    `<div><b>${speed(A)} / ${speed(B)}</b><small>motion of A and B in mas per year</small></div>`;
+  document.querySelectorAll('.ringmark').forEach(r=>r.classList.toggle('on',+r.dataset.k===k));
+  document.querySelectorAll('#rows tr').forEach((r,n)=>r.classList.toggle('on',n===k));
+}
+
+// --- table
+document.getElementById('rows').innerHTML=PAIRS.map(p=>
+  `<tr><td>${p.n}</td><td>${nl(p.sep)}</td><td>${p.dist}</td><td>${nl(p.stars[0].mag)}</td><td>${nl(p.stars[1].mag)}</td><td>${p.found?'yes':'no'}</td></tr>`).join('');
+document.querySelectorAll('#rows tr').forEach((r,k)=>r.onclick=()=>{select(k);window.scrollTo({top:0,behavior:'smooth'});});
+
+drawSky(); select(0);
+addEventListener('resize',()=>{drawSky();});
+</script>
+</body>
+</html>

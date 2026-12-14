@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9 pairs of stars</title>
+<style>
+:root{--bg:#fff;--fg:#09090b;--muted:#71717a;--line:#e4e4e7;--soft:#f4f4f5;--blue:#257de0;--orange:#f47230;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;font-weight:650}
+h2{font-size:22px;letter-spacing:-.01em;margin:56px 0 6px;font-weight:650}
+h3{font-size:15px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px}.lead{font-size:17px;color:var(--muted);max-width:720px}.muted{color:var(--muted)}
+.mono{font:12.5px ui-monospace,Consolas,monospace}
+.card{border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid3,.grid2,.grid4{grid-template-columns:1fr}}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em;font-weight:650;line-height:1.1}
+.stat span{color:var(--muted);font-size:13.5px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500;margin-left:8px;vertical-align:2px}
+.badge.blue{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.steps{counter-reset:s;display:grid;gap:0;margin-top:14px}
+.step{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.step b{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.step.last b{color:var(--blue)}
+svg.dia{width:100%;height:auto;display:block;margin:6px 0 4px}
+.cap{font-size:12.5px;color:var(--muted)}
+.test .n{display:inline-flex;width:24px;height:24px;border-radius:999px;background:var(--fg);color:#fff;font-size:12.5px;font-weight:600;align-items:center;justify-content:center;margin-right:8px}
+.test .score{margin-top:10px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.test .score b{color:var(--fg)}
+svg.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}.chart .tick{fill:var(--muted);font-size:12px}
+.chart .rowlab{fill:var(--fg);font-size:13px}.chart .val{fill:var(--fg);font-size:12.5px;font-variant-numeric:tabular-nums}
+.chart .link{stroke:#d4d4d8;stroke-width:2}.chart .old{fill:#fff;stroke:var(--orange);stroke-width:2.5}
+.chart .new{fill:var(--blue);stroke:#fff;stroke-width:2}.chart g:hover .link{stroke:#a1a1aa}
+.legend{display:flex;gap:20px;font-size:13px;color:var(--muted);margin:4px 0 10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pair{padding:16px}.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.num{font-weight:650;font-size:16px}
+figure{margin:0;position:relative}figure img{width:100%;aspect-ratio:1/1;display:block;border-radius:8px;background:#000}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.lab{position:absolute;transform:translate(-50%,-190%);color:#fff;font-size:12px;font-weight:600;text-shadow:0 0 4px #000}
+dl{margin:12px 0 0;display:grid;gap:0}dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;font-size:13.5px}
+dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px 2px 7px;font-size:12px}
+.chip.ok{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}.chip.na{color:var(--muted);background:var(--soft)}
+.ic{width:12px;height:12px}
+.note{font-size:13px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.callout{background:var(--soft);border-radius:12px;padding:18px 20px;margin-top:16px}
+.callout p:last-child{margin:0}
+ul{margin:0;padding-left:18px}li{margin-bottom:6px}
+.words dt{font-weight:600;color:var(--fg)}.words div{display:block}.words dd{color:var(--muted);font-weight:400;margin-bottom:4px}
+</style></head><body><main>
+
+<p class="muted" style="margin:0 0 8px">Found on 14 December 2026 in the new Gaia star data</p>
+<h1>9 pairs of stars that are in no catalogue</h1>
+<p class="lead">Each pair is two stars that travel through space together. This page shows what we found, how we know the stars belong together and why nobody could have found them before this month.</p>
+
+<div class="grid3" style="margin-top:28px">
+<div class="card stat"><b>19.385</b><span>stars searched, in a strip of sky in the constellation Taurus</span></div>
+<div class="card stat"><b>9</b><span>pairs that are in none of the catalogues we checked</span></div>
+<div class="card stat"><b>9 of 9</b><span>fail the same search on the old data. That is why nobody listed them before</span></div>
+</div>
+
+<h2>What a pair of stars is</h2>
+<p class="lead">Two stars can look close together for two reasons. Only one of them makes a real pair.</p>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>A real pair</h3>
+<svg class="dia" viewBox="0 0 400 150"><circle cx="150" cy="80" r="11" fill="#257de0"/><circle cx="215" cy="80" r="8" fill="#f47230"/>
+<path d="M150 62 L190 30" stroke="#09090b" stroke-width="2" marker-end="url(#a)"/><path d="M215 64 L255 32" stroke="#09090b" stroke-width="2" marker-end="url(#a)"/>
+<ellipse cx="182" cy="80" rx="62" ry="26" fill="none" stroke="#d4d4d8" stroke-dasharray="4 5"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#09090b"/></marker></defs>
+<text x="150" y="112" font-size="12" text-anchor="middle" fill="#71717a">A</text><text x="215" y="112" font-size="12" text-anchor="middle" fill="#71717a">B</text></svg>
+<p>The two stars are at the same distance from us and move in the same direction at the same speed. Gravity holds them together and they circle each other, often once in thousands of years.</p></div>
+<div class="card"><h3>Two strangers in the same direction</h3>
+<svg class="dia" viewBox="0 0 400 150"><circle cx="150" cy="80" r="11" fill="#257de0"/><circle cx="215" cy="80" r="4" fill="#a1a1aa"/>
+<path d="M150 62 L190 30" stroke="#09090b" stroke-width="2" marker-end="url(#a)"/><path d="M219 84 L236 108" stroke="#09090b" stroke-width="2" marker-end="url(#a)"/>
+<text x="150" y="112" font-size="12" text-anchor="middle" fill="#71717a">near</text><text x="205" y="62" font-size="12" text-anchor="middle" fill="#71717a">far behind</text></svg>
+<p>One star is far behind the other and each goes its own way. From Earth they only seem to sit next to each other, like a street lamp in front of a distant tower.</p></div>
+</div>
+<p class="cap" style="margin-top:8px">Drawings, not to scale.</p>
+
+<h2>The four tests</h2>
+<p class="lead">To tell a real pair from two strangers we test what the two stars have in common. The more tests a pair passes, the stronger it is.</p>
+<div class="grid4" style="margin-top:16px">
+<div class="card test"><h3><span class="n">1</span>Same distance</h3><p>The Gaia satellite measures how far each star is. In a real pair both numbers are the same.</p><p class="score"><b>9 of 9</b> pass</p></div>
+<div class="card test"><h3><span class="n">2</span>Same sideways motion</h3><p>Every star drifts slowly across the sky. In a real pair both drift the same way at the same speed.</p><p class="score"><b>9 of 9</b> pass</p></div>
+<div class="card test"><h3><span class="n">3</span>Same speed toward us</h3><p>Gaia also measures how fast a star comes toward us or moves away. It has to match too.</p><p class="score"><b>8 of 9</b> pass. For the other 1 Gaia has no number for one of the stars</p></div>
+<div class="card test"><h3><span class="n">4</span>An old photo agrees</h3><p>A survey photographed this sky around the year 2000. If the gap between the stars is still the same, they moved together for 17 to 20 years.</p><p class="score"><b>4 of 9</b> clearly. The others move too slowly for that photo to add much</p></div>
+</div>
+<div class="callout"><p><b>How much test 4 adds.</b> Tests 1 to 3 all come from the same satellite. Test 4 comes from a different telescope, 17 to 20 years earlier, and shows the same picture. It is far less precise than Gaia, so it is a second look and no extra proof.</p></div>
+
+<h2>Why now and not before</h2>
+<p class="lead">The new Gaia data came out on 2 December 2026. In the old data the two stars of most pairs did not match in distance or in motion. In most cases the cause is a star that nobody could see.</p>
+<div class="grid3" style="margin-top:16px">
+<div class="card"><h3>1. What is really there</h3>
+<svg class="dia" viewBox="0 0 300 150"><circle cx="110" cy="75" r="26" fill="none" stroke="#d4d4d8" stroke-dasharray="4 5"/>
+<circle cx="98" cy="75" r="11" fill="#257de0"/><circle cx="136" cy="75" r="5" fill="#a1a1aa"/><circle cx="235" cy="75" r="8" fill="#f47230"/>
+<text x="98" y="118" font-size="12" text-anchor="middle" fill="#71717a">A</text><text x="140" y="60" font-size="11" fill="#71717a">hidden</text><text x="235" y="118" font-size="12" text-anchor="middle" fill="#71717a">B</text></svg>
+<p>Star A has a small partner very close to it. The two circle each other. From Earth they look like one star.</p></div>
+<div class="card"><h3>2. What the old data saw</h3>
+<svg class="dia" viewBox="0 0 300 150"><path d="M72 75 q13 -22 26 0 t26 0" fill="none" stroke="#257de0" stroke-width="2.5"/><circle cx="98" cy="75" r="11" fill="#257de0" opacity=".35"/>
+<circle cx="235" cy="75" r="8" fill="#f47230"/><text x="98" y="118" font-size="12" text-anchor="middle" fill="#71717a">A wobbles</text><text x="235" y="118" font-size="12" text-anchor="middle" fill="#71717a">B</text></svg>
+<p>The hidden partner pulls star A back and forth. Gaia measures distance from tiny shifts in position, so the wobble spoiled the distance of star A.</p></div>
+<div class="card"><h3>3. What the new data does</h3>
+<svg class="dia" viewBox="0 0 300 150"><circle cx="110" cy="75" r="26" fill="none" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="98" cy="75" r="11" fill="#257de0"/><circle cx="235" cy="75" r="8" fill="#f47230"/>
+<path d="M122 75 L222 75" stroke="#15803d" stroke-width="2" stroke-dasharray="2 4"/><text x="172" y="66" font-size="11" text-anchor="middle" fill="#15803d">same distance</text>
+<text x="98" y="118" font-size="12" text-anchor="middle" fill="#71717a">A</text><text x="235" y="118" font-size="12" text-anchor="middle" fill="#71717a">B</text></svg>
+<p>The new release has more years of measurements. It can work out the wobble and remove it. The true distance of star A appears and it equals that of star B.</p></div>
+</div>
+<p class="cap" style="margin-top:8px">Drawings, not to scale.</p>
+
+<div class="card" style="margin-top:16px">
+<h3>The same thing in real numbers</h3>
+<p class="muted">How many light years the two stars of each pair seemed to be apart in depth. Old data against new data. Hover over a row for the distances.</p>
+<div class="legend"><span><i style="border:2.5px solid var(--orange);background:#fff"></i>old Gaia data, 2022</span><span><i style="background:var(--blue)"></i>new Gaia data, 2026</span></div>
+<svg viewBox="0 0 760 386" class="chart" role="img" aria-label="Depth gap per pair in old and new Gaia data"><line x1="70.0" y1="34" x2="70.0" y2="356" class="grid"/><text x="70.0" y="374" class="tick" text-anchor="middle">0</text><line x1="175.0" y1="34" x2="175.0" y2="356" class="grid"/><text x="175.0" y="374" class="tick" text-anchor="middle">20</text><line x1="280.0" y1="34" x2="280.0" y2="356" class="grid"/><text x="280.0" y="374" class="tick" text-anchor="middle">40</text><line x1="385.0" y1="34" x2="385.0" y2="356" class="grid"/><text x="385.0" y="374" class="tick" text-anchor="middle">60</text><line x1="490.0" y1="34" x2="490.0" y2="356" class="grid"/><text x="490.0" y="374" class="tick" text-anchor="middle">80</text><line x1="595.0" y1="34" x2="595.0" y2="356" class="grid"/><text x="595.0" y="374" class="tick" text-anchor="middle">100</text><line x1="700.0" y1="34" x2="700.0" y2="356" class="grid"/><text x="700.0" y="374" class="tick" text-anchor="middle">120</text><text x="385.0" y="16" class="tick" text-anchor="middle">light years between the two stars, in depth</text><text x="58" y="67.0" class="rowlab" text-anchor="end">Pair 5</text><g><title>Pair 5. Old data: star A at 1.226 and star B at 1.108 light years. New data: 1.226 and 1.229.</title><rect x="70" y="46.0" width="630" height="34" fill="transparent"/><line x1="694.2184081047996" y1="63.0" x2="87.45970068080135" y2="63.0" class="link"/><circle cx="694.2184081047996" cy="63.0" r="6" class="old"/><circle cx="87.45970068080135" cy="63.0" r="6" class="new"/><text x="706.2184081047996" y="67.0" class="val">119 → 3,3</text></g><text x="58" y="101.0" class="rowlab" text-anchor="end">Pair 9</text><g><title>Pair 9. Old data: star A at 1.397 and star B at 1.482 light years. New data: 1.431 and 1.438.</title><rect x="70" y="80.0" width="630" height="34" fill="transparent"/><line x1="514.1432951298169" y1="97.0" x2="105.10039302652683" y2="97.0" class="link"/><circle cx="514.1432951298169" cy="97.0" r="6" class="old"/><circle cx="105.10039302652683" cy="97.0" r="6" class="new"/><text x="526.1432951298169" y="101.0" class="val">85 → 6,7</text></g><text x="58" y="135.0" class="rowlab" text-anchor="end">Pair 3</text><g><title>Pair 3. Old data: star A at 838 and star B at 898 light years. New data: 911 and 909.</title><rect x="70" y="114.0" width="630" height="34" fill="transparent"/><line x1="382.60314212368854" y1="131.0" x2="83.99595548647486" y2="131.0" class="link"/><circle cx="382.60314212368854" cy="131.0" r="6" class="old"/><circle cx="83.99595548647486" cy="131.0" r="6" class="new"/><text x="394.60314212368854" y="135.0" class="val">60 → 2,7</text></g><text x="58" y="169.0" class="rowlab" text-anchor="end">Pair 4</text><g><title>Pair 4. Old data: star A at 666 and star B at 714 light years. New data: 727 and 724.</title><rect x="70" y="148.0" width="630" height="34" fill="transparent"/><line x1="322.0408935131244" y1="165.0" x2="86.95781970782494" y2="165.0" class="link"/><circle cx="322.0408935131244" cy="165.0" r="6" class="old"/><circle cx="86.95781970782494" cy="165.0" r="6" class="new"/><text x="334.0408935131244" y="169.0" class="val">48 → 3,2</text></g><text x="58" y="203.0" class="rowlab" text-anchor="end">Pair 6</text><g><title>Pair 6. Old data: star A at 876 and star B at 915 light years. New data: 926 and 931.</title><rect x="70" y="182.0" width="630" height="34" fill="transparent"/><line x1="273.3680292699333" y1="199.0" x2="97.76731650101442" y2="199.0" class="link"/><circle cx="273.3680292699333" cy="199.0" r="6" class="old"/><circle cx="97.76731650101442" cy="199.0" r="6" class="new"/><text x="285.3680292699333" y="203.0" class="val">39 → 5,3</text></g><text x="58" y="237.0" class="rowlab" text-anchor="end">Pair 7</text><g><title>Pair 7. Old data: star A at 1.085 and star B at 1.047 light years. New data: 1.095 and 1.097.</title><rect x="70" y="216.0" width="630" height="34" fill="transparent"/><line x1="269.8554455945429" y1="233.0" x2="81.40431261301984" y2="233.0" class="link"/><circle cx="269.8554455945429" cy="233.0" r="6" class="old"/><circle cx="81.40431261301984" cy="233.0" r="6" class="new"/><text x="281.8554455945429" y="237.0" class="val">38 → 2,2</text></g><text x="58" y="271.0" class="rowlab" text-anchor="end">Pair 2</text><g><title>Pair 2. Old data: star A at 407 and star B at 374 light years. New data: 376 and 376.</title><rect x="70" y="250.0" width="630" height="34" fill="transparent"/><line x1="243.96135353904873" y1="267.0" x2="71.20460913625975" y2="267.0" class="link"/><circle cx="243.96135353904873" cy="267.0" r="6" class="old"/><circle cx="71.20460913625975" cy="267.0" r="6" class="new"/><text x="255.96135353904873" y="271.0" class="val">33 → 0,2</text></g><text x="58" y="305.0" class="rowlab" text-anchor="end">Pair 1</text><g><title>Pair 1. Old data: star A at 378 and star B at 352 light years. New data: 379 and 379.</title><rect x="70" y="284.0" width="630" height="34" fill="transparent"/><line x1="206.33447210442765" y1="301.0" x2="71.98801655652989" y2="301.0" class="link"/><circle cx="206.33447210442765" cy="301.0" r="6" class="old"/><circle cx="71.98801655652989" cy="301.0" r="6" class="new"/><text x="218.33447210442765" y="305.0" class="val">26 → 0,4</text></g><text x="58" y="339.0" class="rowlab" text-anchor="end">Pair 8</text><g><title>Pair 8. Old data: star A at 1.218 and star B at 1.222 light years. New data: 1.219 and 1.221.</title><rect x="70" y="318.0" width="630" height="34" fill="transparent"/><line x1="87.97215416117075" y1="335.0" x2="78.62565287194957" y2="335.0" class="link"/><circle cx="87.97215416117075" cy="335.0" r="6" class="old"/><circle cx="78.62565287194957" cy="335.0" r="6" class="new"/><text x="99.97215416117075" y="339.0" class="val">3 → 1,6</text></g></svg>
+<p class="cap">Example, pair 2: the old data put star A at 407 light years and star B at 374. That is 33 light years apart, so two strangers. The new data puts them at 376 and 376.</p>
+</div>
+<div class="callout"><p><b>What this means.</b> I ran the same search on the old data of these 18 stars. 9 of the 9 pairs fail it: the distances or the motions of the two stars did not match. A search on the old data had to throw them out. They are new because the proof only exists since 2 December 2026.</p>
+<p><b>The hidden star.</b> In 8 of those 9 pairs the new data found the hidden partner. In pair 9 it found none, but one of its stars shows signs of one.</p>
+<p><b>Part of this is built in.</b> We picked these pairs because older lists do not have them, so failing on the old data is partly expected. The stronger sign is the hidden star: it shows up in 8 of our 9 pairs, against 38 of all 328 pairs the search found.</p></div>
+
+<h2>How 19.385 stars became 9 pairs</h2>
+<p class="lead">Finding pairs is easy. Most of the work was removing every pair that someone had already listed.</p>
+<div class="card" style="margin-top:16px"><div class="steps">
+<div class="step" style="border-top:0"><b>19.385</b><span>stars within about 1.600 light years, bright enough for an amateur telescope</span></div>
+<div class="step"><b>328</b><span>pairs that pass tests 1 and 2</span></div>
+<div class="step"><b>221</b><span>left after removing the 107 that are in the official catalogue of double stars</span></div>
+<div class="step"><b>37</b><span>left after the catalogue's supplement, a professional list of 1,8 million pairs, a database of named stars and a test for star clusters</span></div>
+<div class="step"><b>25</b><span>left after a library of published star catalogues, which caught 12 pairs from lists of 2022, 2023 and 2025</span></div>
+<div class="step"><b>11</b><span>left after keeping only pairs wide enough to see apart and with matching speed toward us</span></div>
+<div class="step last"><b>9</b><span>left after keeping only pairs that an older survey also shows as two separate stars. The other 2 are set aside for follow-up</span></div>
+</div></div>
+
+<h2>The 9 pairs</h2>
+<p class="lead">A is the brighter star and B the fainter one. North is up and east is left. Hover over a label under a photo to see the numbers behind it.</p>
+<div class="grid3" style="margin-top:16px"><article class="card pair">
+<div class="phead"><div><span class="num">Pair 1</span><span class="badge blue">Shown in the mail</span></div><span class="muted mono">03265+1656</span></div>
+<figure><img src="img/pair-1.jpg" alt="Photo of pair 1">
+<span class="lab" style="left:42.7%;top:48.4%">A</span><span class="lab" style="left:57.3%;top:51.6%">B</span>
+<figcaption>Real photo. The picture is 40 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>5,96 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>379 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>692 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>10,7 and 14,9</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 379 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip ok" title="28,1 and 26,9 km per second"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same speed toward us</span><span class="chip ok" title="A survey photo from 1998 shows the same gap"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Old photo agrees</span></div><p class="note"><b>Hidden third star.</b> Star B is itself two stars in a tight orbit, too close together to see apart.</p></article><article class="card pair">
+<div class="phead"><div><span class="num">Pair 2</span><span class="badge blue">Shown in the mail</span></div><span class="muted mono">03276+2507</span></div>
+<figure><img src="img/pair-2.jpg" alt="Photo of pair 2">
+<span class="lab" style="left:54.9%;top:49.7%">A</span><span class="lab" style="left:45.1%;top:50.3%">B</span>
+<figcaption>Real photo. The picture is 40 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>3,89 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>376 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>448 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>12,1 and 13,1</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 376 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip ok" title="-15,8 and -16,0 km per second"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same speed toward us</span><span class="chip ok" title="A survey photo from 2000 shows the same gap"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Old photo agrees</span></div><p class="note"><b>Hidden third star.</b> Star A is itself two stars in a tight orbit, too close together to see apart.</p></article><article class="card pair">
+<div class="phead"><div><span class="num">Pair 3</span></div><span class="muted mono">03431+2113</span></div>
+<figure><img src="img/pair-3.jpg" alt="Photo of pair 3">
+<span class="lab" style="left:65.8%;top:56.1%">A</span><span class="lab" style="left:34.2%;top:43.9%">B</span>
+<figcaption>Real photo. The picture is 40 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>13,57 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>910 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>3.786 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>14,3 and 15,0</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 910 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip ok" title="-1,1 and -0,1 km per second"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same speed toward us</span><span class="chip na" title="These stars move too slowly for the old photo to prove anything"><svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Old photo: can't tell</span></div><p class="note"><b>Hidden third star.</b> Star A is itself two stars in a tight orbit, too close together to see apart.</p></article><article class="card pair">
+<div class="phead"><div><span class="num">Pair 4</span></div><span class="muted mono">03436+2546</span></div>
+<figure><img src="img/pair-4.jpg" alt="Photo of pair 4">
+<span class="lab" style="left:63.5%;top:34.1%">A</span><span class="lab" style="left:36.5%;top:65.9%">B</span>
+<figcaption>Real photo. The picture is 144 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>60,00 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>726 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>13.351 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>8,6 and 12,3</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 726 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip na" title="Gaia measured it for one star only"><svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Speed toward us: no data</span><span class="chip ok" title="A survey photo from 2000 shows the same gap"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Old photo agrees</span></div><p class="note"><b>Hidden third star.</b> Star A is itself two stars in a tight orbit, too close together to see apart.</p></article><article class="card pair">
+<div class="phead"><div><span class="num">Pair 5</span></div><span class="muted mono">03510+1540</span></div>
+<figure><img src="img/pair-5.jpg" alt="Photo of pair 5">
+<span class="lab" style="left:44.4%;top:29.8%">A</span><span class="lab" style="left:55.6%;top:70.2%">B</span>
+<figcaption>Real photo. The picture is 71 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>29,72 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>1.227 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>11.184 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>11,5 and 13,4</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 1.227 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip ok" title="23,6 and 22,0 km per second"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same speed toward us</span><span class="chip na" title="These stars move too slowly for the old photo to prove anything"><svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Old photo: can't tell</span></div><p class="note"><b>Hidden third star.</b> Star B is itself two stars in a tight orbit, too close together to see apart.</p></article><article class="card pair">
+<div class="phead"><div><span class="num">Pair 6</span></div><span class="muted mono">03513+2020</span></div>
+<figure><img src="img/pair-6.jpg" alt="Photo of pair 6">
+<span class="lab" style="left:54.9%;top:53.3%">A</span><span class="lab" style="left:45.1%;top:46.7%">B</span>
+<figcaption>Real photo. The picture is 40 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>4,71 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>929 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>1.341 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>12,4 and 12,7</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 929 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip ok" title="20,8 and 22,7 km per second"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same speed toward us</span><span class="chip na" title="These stars move too slowly for the old photo to prove anything"><svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Old photo: can't tell</span></div><p class="note"><b>Hidden third star.</b> Star A is itself two stars in a tight orbit, too close together to see apart.</p></article><article class="card pair">
+<div class="phead"><div><span class="num">Pair 7</span><span class="badge blue">Shown in the mail</span></div><span class="muted mono">03557+1223</span></div>
+<figure><img src="img/pair-7.jpg" alt="Photo of pair 7">
+<span class="lab" style="left:34.6%;top:35.9%">A</span><span class="lab" style="left:65.4%;top:64.1%">B</span>
+<figcaption>Real photo. The picture is 127 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>53,01 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>1.096 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>17.811 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>13,1 and 14,1</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 1.096 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip ok" title="-27,0 and -25,3 km per second"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same speed toward us</span><span class="chip ok" title="A survey photo from 1997 shows the same gap"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Old photo agrees</span></div><p class="note"><b>Hidden third star.</b> Star B is itself two stars in a tight orbit, too close together to see apart.</p></article><article class="card pair">
+<div class="phead"><div><span class="num">Pair 8</span></div><span class="muted mono">03569+2459</span></div>
+<figure><img src="img/pair-8.jpg" alt="Photo of pair 8">
+<span class="lab" style="left:67.3%;top:61.0%">A</span><span class="lab" style="left:32.7%;top:39.0%">B</span>
+<figcaption>Real photo. The picture is 40 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>16,43 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>1.220 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>6.146 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>12,2 and 14,2</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 1.220 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip ok" title="-45,9 and -43,7 km per second"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same speed toward us</span><span class="chip na" title="These stars move too slowly for the old photo to prove anything"><svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Old photo: can't tell</span></div><p class="note"><b>Hidden third star.</b> Star A is itself two stars in a tight orbit, too close together to see apart.</p></article><article class="card pair">
+<div class="phead"><div><span class="num">Pair 9</span></div><span class="muted mono">04037+1401</span></div>
+<figure><img src="img/pair-9.jpg" alt="Photo of pair 9">
+<span class="lab" style="left:70.0%;top:44.6%">A</span><span class="lab" style="left:30.0%;top:55.4%">B</span>
+<figcaption>Real photo. The picture is 106 arcseconds wide.</figcaption></figure>
+<dl><div><dt>Gap on the sky</dt><dd>43,97 arcsec</dd></div>
+<div><dt>Distance from Earth</dt><dd>1.434 light years</dd></div>
+<div><dt>Real gap between them</dt><dd>19.336 × Earth to Sun</dd></div>
+<div><dt>Brightness</dt><dd>12,3 and 14,5</dd></div></dl>
+<div class="chips"><span class="chip ok" title="Both stars are 1.434 light years away"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same distance</span><span class="chip ok" title="Both stars drift across the sky in the same direction at the same speed"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same sideways motion</span><span class="chip ok" title="-26,4 and -24,3 km per second"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same speed toward us</span><span class="chip na" title="These stars move too slowly for the old photo to prove anything"><svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Old photo: can't tell</span></div><p class="note muted">No hidden third star found in this pair.</p></article></div>
+
+<h2>What is not certain yet</h2>
+<div class="card"><ul>
+<li><b>No astronomer has checked this.</b> The keeper of the official catalogue decides whether a pair is accepted.</li>
+<li><b>"In no catalogue" means the sources we checked.</b> A paper written in the past weeks on the new data could already hold some of these pairs.</li>
+<li><b>The widest pairs carry a small chance of being a coincidence.</b> For pairs 4, 5, 7, 8, 9 (the ones more than 5.000 times the Earth to Sun distance apart) that chance is about 1 in 100 each.</li>
+<li><b>We cannot prove the stars orbit each other.</b> The data show they travel together. Whether gravity holds them takes more precise speeds.</li>
+<li><b>We searched 4 of 2.813 files.</b> This is a small corner of the sky.</li>
+</ul></div>
+
+<h2>Words on this page</h2>
+<div class="card"><dl class="words">
+<div><dt>Arcsecond</dt><dd>A measure for small angles on the sky. The full Moon is about 1.800 arcseconds wide.</dd></div>
+<div><dt>Light year</dt><dd>The distance light travels in one year, about 9.500 billion kilometres.</dd></div>
+<div><dt>Earth to Sun</dt><dd>150 million kilometres. Pluto is about 40 times that far from the Sun.</dd></div>
+<div><dt>Brightness</dt><dd>In magnitudes. A higher number is a fainter star. The eye sees down to 6 and a small telescope to about 13.</dd></div>
+<div><dt>Gaia</dt><dd>A European satellite that measured the position, distance and motion of almost 2 billion stars.</dd></div>
+</dl></div>
+</main></body></html>

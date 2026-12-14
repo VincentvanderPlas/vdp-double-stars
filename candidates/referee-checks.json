@@ -1,0 +1,301 @@
+{
+ "sample": 19385,
+ "sample_nss": 1476,
+ "pairs_with_orbit_star": {
+  "all": {
+   "pairs": 328,
+   "with_orbit_star": 38
+  },
+  "in WDS": {
+   "pairs": 107,
+   "with_orbit_star": 13
+  },
+  "in El-Badry 2021": {
+   "pairs": 2,
+   "with_orbit_star": 0
+  },
+  "in supplement": {
+   "pairs": 179,
+   "with_orbit_star": 10
+  },
+  "new": {
+   "pairs": 37,
+   "with_orbit_star": 14
+  },
+  "reported": {
+   "pairs": 9,
+   "with_orbit_star": 8
+  },
+  "cluster member": {
+   "pairs": 1,
+   "with_orbit_star": 0
+  },
+  "double in SIMBAD": {
+   "pairs": 2,
+   "with_orbit_star": 1
+  }
+ },
+ "per_pair": {
+  "1": {
+   "constellation": "Taurus",
+   "dmu": 0.5122,
+   "limit_bare": 2.1801,
+   "limit_projected_sigma": 2.2215,
+   "limit_elbadry_projected_sigma": 4.5887,
+   "rho_err_mas": 0.1661,
+   "theta_err_deg": 0.0016,
+   "teff": [
+    5446,
+    3558
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    0.58,
+    NaN
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ],
+   "dv3d_kms": 1.1806,
+   "drv_err_kms": 2.0294,
+   "vesc_2msun_kms": 2.2637
+  },
+  "2": {
+   "constellation": "Aries",
+   "dmu": 2.7324,
+   "limit_bare": 2.7338,
+   "limit_projected_sigma": 3.1452,
+   "limit_elbadry_projected_sigma": 6.1136,
+   "rho_err_mas": 0.1188,
+   "theta_err_deg": 0.0017,
+   "teff": [
+    4135,
+    4245
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    NaN,
+    0.24
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ],
+   "dv3d_kms": 1.5085,
+   "drv_err_kms": 0.5831,
+   "vesc_2msun_kms": 2.8139
+  },
+  "3": {
+   "constellation": "Taurus",
+   "dmu": 0.1486,
+   "limit_bare": 0.3877,
+   "limit_projected_sigma": 0.4269,
+   "limit_elbadry_projected_sigma": 0.8479,
+   "rho_err_mas": 0.0625,
+   "theta_err_deg": 0.0003,
+   "teff": [
+    4560,
+    4403
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    NaN,
+    0.08
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ],
+   "dv3d_kms": 0.9839,
+   "drv_err_kms": 3.6514,
+   "vesc_2msun_kms": 0.9681
+  },
+  "4": {
+   "constellation": "Taurus",
+   "dmu": 0.1094,
+   "limit_bare": 0.2586,
+   "limit_projected_sigma": 0.2881,
+   "limit_elbadry_projected_sigma": 0.5689,
+   "rho_err_mas": 0.0593,
+   "theta_err_deg": 0.0001,
+   "teff": [
+    6441,
+    5490
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    NaN,
+    0.54
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ]
+  },
+  "5": {
+   "constellation": "Taurus",
+   "dmu": 0.1524,
+   "limit_bare": 0.1673,
+   "limit_projected_sigma": 0.1833,
+   "limit_elbadry_projected_sigma": 0.3649,
+   "rho_err_mas": 0.0304,
+   "theta_err_deg": 0.0001,
+   "teff": [
+    7277,
+    5887
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    0.75,
+    NaN
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ],
+   "dv3d_kms": 1.627,
+   "drv_err_kms": 1.4527,
+   "vesc_2msun_kms": 0.5633
+  },
+  "6": {
+   "constellation": "Taurus",
+   "dmu": 0.0574,
+   "limit_bare": 0.637,
+   "limit_projected_sigma": 0.761,
+   "limit_elbadry_projected_sigma": 1.4526,
+   "rho_err_mas": 0.1248,
+   "theta_err_deg": 0.0015,
+   "teff": [
+    5421,
+    5572
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    NaN,
+    0.48
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ],
+   "dv3d_kms": 1.9009,
+   "drv_err_kms": 0.8774,
+   "vesc_2msun_kms": 1.6266
+  },
+  "7": {
+   "constellation": "Taurus",
+   "dmu": 0.1711,
+   "limit_bare": 0.1486,
+   "limit_projected_sigma": 0.1704,
+   "limit_elbadry_projected_sigma": 0.3317,
+   "rho_err_mas": 0.0562,
+   "theta_err_deg": 0.0001,
+   "teff": [
+    5689,
+    5015
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    0.33,
+    NaN
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ],
+   "dv3d_kms": 1.7446,
+   "drv_err_kms": 1.6678,
+   "vesc_2msun_kms": 0.4464
+  },
+  "8": {
+   "constellation": "Taurus",
+   "dmu": 0.368,
+   "limit_bare": 0.2272,
+   "limit_projected_sigma": 0.2823,
+   "limit_elbadry_projected_sigma": 0.5291,
+   "rho_err_mas": 0.0745,
+   "theta_err_deg": 0.0003,
+   "teff": [
+    5753,
+    5082
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    NaN,
+    0.09
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ],
+   "dv3d_kms": 2.3037,
+   "drv_err_kms": 2.0994,
+   "vesc_2msun_kms": 0.7599
+  },
+  "9": {
+   "constellation": "Taurus",
+   "dmu": 0.1424,
+   "limit_bare": 0.1087,
+   "limit_projected_sigma": 0.1298,
+   "limit_elbadry_projected_sigma": 0.2478,
+   "rho_err_mas": 0.0197,
+   "theta_err_deg": 0.0,
+   "teff": [
+    6184,
+    5075
+   ],
+   "ipd_gof_harmonic_amplitude": [
+    0.64,
+    3.92
+   ],
+   "ipd_frac_multi_peak": [
+    0,
+    0
+   ],
+   "dv3d_kms": 2.1515,
+   "drv_err_kms": 2.0744,
+   "vesc_2msun_kms": 0.4284
+  }
+ },
+ "removed_by_rv_cut": [
+  {
+   "primary": 38557231383403136,
+   "secondary": 38557162663925248,
+   "ra": 59.84987,
+   "dec": 13.73303,
+   "sep_arcsec": "54.18",
+   "pa_deg": 98.4,
+   "g": [
+    8.14,
+    9.19
+   ],
+   "rv": [
+    15.28,
+    8.4
+   ],
+   "rv_err": [
+    0.29,
+    2.42
+   ],
+   "rv_diff_sigma": 2.8,
+   "orbit_star": "B",
+   "simbad": "HD 25058 (*)"
+  },
+  {
+   "primary": 46312701072939520,
+   "secondary": 46312705369975424,
+   "ra": 61.32757,
+   "dec": 16.56845,
+   "sep_arcsec": "8.36",
+   "pa_deg": 50.0,
+   "g": [
+    12.73,
+    13.09
+   ],
+   "rv": [
+    44.41,
+    52.05
+   ],
+   "rv_err": [
+    1.11,
+    2.78
+   ],
+   "rv_diff_sigma": 2.6,
+   "orbit_star": "A",
+   "simbad": "V* V585 Tau (Er*)"
+  }
+ ]
+}

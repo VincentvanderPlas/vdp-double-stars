@@ -1,0 +1,15 @@
+sample from raw files: 19385 stars. ref_epoch values: [2017.5]
+1. astropy recompute of PA and separation: largest difference from the table 0.046 (deg, or 0.1 arcsec)
+2. real sky: 328 pairs. Shifted sky, mean of 20 shifts: 0.60 chance pairs (sd 0.66)
+   projected separation <1000 au: real 169, chance 0.00
+   projected separation 1000-5000 au: real 114, chance 0.15
+   projected separation 5000-20000 au: real 45, chance 0.45
+1 rPM 0.017 dv 0.282 +- 0.017 Mmin 0.031 angle 1.33 dd 0.12 +- 0.48 | DR3 dplx sigma 3.8 pm pass | ruwe4 0.96 nan MG 5.37 9.55 bprp 0.947 2.396
+2 rPM 0.081 dv 1.492 +- 0.144 Mmin 0.563 angle 3.49 dd -0.07 +- 0.24 | DR3 dplx sigma 8.2 pm fail | ruwe4 nan 0.99 MG 6.78 7.76 bprp 1.561 1.794
+3 rPM 0.009 dv 0.197 +- 0.031 Mmin 0.082 angle 2.41 dd 0.82 +- 2.28 | DR3 dplx sigma 2.1 pm fail | ruwe4 nan 0.94 MG 7.06 7.77 bprp 1.606 1.825
+4 rPM 0.005 dv 0.115 +- 0.021 Mmin 0.100 angle  dd 0.99 +- 1.29 | DR3 dplx sigma 1.8 pm fail | ruwe4 nan 1.03 MG 1.87 5.54 bprp 0.676 1.035
+5 rPM 0.045 dv 0.272 +- 0.017 Mmin 0.466 angle 1.65 dd -1.02 +- 2.17 | DR3 dplx sigma 7.5 pm fail | ruwe4 1.02 nan MG 3.65 5.49 bprp 0.832 1.192
+6 rPM 0.006 dv 0.077 +- 0.175 Mmin 0.005 angle 2.16 dd -1.62 +- 1.63 | DR3 dplx sigma 6.0 pm pass | ruwe4 nan 0.98 MG 5.16 5.39 bprp 1.134 1.031
+7 rPM 0.004 dv 0.273 +- 0.020 Mmin 0.746 angle 1.37 dd -0.67 +- 2.17 | DR3 dplx sigma 3.1 pm pass | ruwe4 1.00 nan MG 5.46 6.43 bprp 1.081 1.509
+8 rPM 0.037 dv 0.653 +- 0.137 Mmin 1.475 angle 0.27 dd -0.50 +- 2.53 | DR3 dplx sigma 0.2 pm fail | ruwe4 nan 0.95 MG 4.37 6.33 bprp 0.957 1.207
+9 rPM 0.013 dv 0.297 +- 0.037 Mmin 0.960 angle 2.20 dd -2.05 +- 4.91 | DR3 dplx sigma 3.4 pm pass | ruwe4 1.02 1.43 MG 4.09 6.26 bprp 1.065 1.562

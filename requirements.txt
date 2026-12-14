@@ -1,0 +1,8 @@
+numpy
+scipy
+requests
+pyarrow
+astropy
+pandas
+matplotlib
+python-docx

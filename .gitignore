@@ -1,0 +1,5 @@
+data/
+.venv/
+__pycache__/
+author.txt
+candidates/mail-to-wds.txt
